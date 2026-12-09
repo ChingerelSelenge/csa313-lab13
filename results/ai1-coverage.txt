@@ -1,0 +1,96 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab13
+plugins: hypothesis-6.170.35, cov-7.1.0, platformdirs-4.14.10
+collected 499 items
+
+tests_ai1/test_ai.py ................................................... [ 10%]
+........................................................................ [ 24%]
+........................................................................ [ 39%]
+.....FFFFF......F....................................................... [ 53%]
+........................................................................ [ 67%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+................                                                         [100%]
+
+=================================== FAILURES ===================================
+_________________ test_total_score_lab_above_40_raises[40.01] __________________
+
+lab = 40.01
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 49, 50, 50.01, 100])
+    def test_total_score_lab_above_40_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:188: Failed
+___________________ test_total_score_lab_above_40_raises[41] ___________________
+
+lab = 41
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 49, 50, 50.01, 100])
+    def test_total_score_lab_above_40_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:188: Failed
+___________________ test_total_score_lab_above_40_raises[45] ___________________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 49, 50, 50.01, 100])
+    def test_total_score_lab_above_40_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:188: Failed
+___________________ test_total_score_lab_above_40_raises[49] ___________________
+
+lab = 49
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 49, 50, 50.01, 100])
+    def test_total_score_lab_above_40_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:188: Failed
+___________________ test_total_score_lab_above_40_raises[50] ___________________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [40.01, 41, 45, 49, 50, 50.01, 100])
+    def test_total_score_lab_above_40_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:188: Failed
+______________ test_total_score_lab_above_40_would_break_100_cap _______________
+
+    def test_total_score_lab_above_40_would_break_100_cap():
+        # With every other component at its max, lab=41 would give 101 > 100.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_ai.py:200: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ============================
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_raises[40.01] - Fa...
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_raises[41] - Faile...
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_raises[45] - Faile...
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_raises[49] - Faile...
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_raises[50] - Faile...
+FAILED tests_ai1/test_ai.py::test_total_score_lab_above_40_would_break_100_cap
+======================== 6 failed, 493 passed in 1.50s =========================
