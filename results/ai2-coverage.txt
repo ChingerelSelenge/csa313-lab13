@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab13
+plugins: hypothesis-6.170.35, cov-7.1.0, platformdirs-4.14.10
+collected 138 items
+
+tests_ai2/test_ai.py ................................................... [ 36%]
+.......................................FFF.............................. [ 89%]
+...............                                                          [100%]
+
+=================================== FAILURES ===================================
+___________ test_total_score_enforces_exact_lab_maximum_of_40[40.01] ___________
+
+lab = 40.01
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+____________ test_total_score_enforces_exact_lab_maximum_of_40[41] _____________
+
+lab = 41
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+____________ test_total_score_enforces_exact_lab_maximum_of_40[50] _____________
+
+lab = 50
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ============================
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[40.01]
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[41]
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[50]
+======================== 3 failed, 135 passed in 0.64s =========================

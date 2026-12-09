@@ -1,0 +1,447 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab13
+plugins: hypothesis-6.170.35, cov-7.1.0, platformdirs-4.14.10
+collected 221 items
+
+tests_ai2/test_ai.py ................................................... [ 23%]
+.......................................FFF.............................. [ 55%]
+...............                                                          [ 62%]
+tests_ai2/test_ai_iteration.py F..........F..F.............F..F......... [ 80%]
+...........F..F..F..F..F..................                               [100%]
+
+=================================== FAILURES ===================================
+___________ test_total_score_enforces_exact_lab_maximum_of_40[40.01] ___________
+
+lab = 40.01
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+____________ test_total_score_enforces_exact_lab_maximum_of_40[41] _____________
+
+lab = 41
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+____________ test_total_score_enforces_exact_lab_maximum_of_40[50] _____________
+
+lab = 50
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40, 40.01, 41, 50, 50.01],
+    )
+    def test_total_score_enforces_exact_lab_maximum_of_40(lab):
+        if lab == 40:
+            assert total_score(0, lab, 0, 0, 0) == 40
+        else:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai.py:270: Failed
+_______________ test_letter_grade_rejects_non_finite_scores[nan] _______________
+
+score = nan
+
+    @pytest.mark.parametrize(
+        "score",
+        [
+            float("nan"),
+            float("inf"),
+            float("-inf"),
+        ],
+    )
+    def test_letter_grade_rejects_non_finite_scores(score):
+        """
+        A valid score must belong to the specified interval [0, 100].
+        NaN and infinity cannot represent valid scores in this interval.
+        """
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:24: Failed
+_________________ test_gpa_rejects_non_finite_scores[scores0] __________________
+
+scores = [nan]
+
+    @pytest.mark.parametrize(
+        "scores",
+        [
+            [float("nan")],
+            [float("inf")],
+            [float("-inf")],
+            [90, float("nan")],
+            [90, float("inf")],
+            [90, float("-inf")],
+        ],
+    )
+    def test_gpa_rejects_non_finite_scores(scores):
+        """
+        Every score contributing to GPA must be within [0, 100].
+        A non-finite score must not silently produce a GPA.
+        """
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:71: Failed
+_________________ test_gpa_rejects_non_finite_scores[scores3] __________________
+
+scores = [90, nan]
+
+    @pytest.mark.parametrize(
+        "scores",
+        [
+            [float("nan")],
+            [float("inf")],
+            [float("-inf")],
+            [90, float("nan")],
+            [90, float("inf")],
+            [90, float("-inf")],
+        ],
+    )
+    def test_gpa_rejects_non_finite_scores(scores):
+        """
+        Every score contributing to GPA must be within [0, 100].
+        A non-finite score must not silently produce a GPA.
+        """
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:71: Failed
+__________ test_scholarship_rejects_non_finite_numeric_inputs[nan-15] __________
+
+gpa_val = nan, credits = 15
+
+    @pytest.mark.parametrize(
+        ("gpa_val", "credits"),
+        [
+            (-0.01, 15),
+            (4.01, 15),
+            (3.5, -1),
+            (float("nan"), 15),
+            (float("inf"), 15),
+            (float("-inf"), 15),
+            (3.5, float("nan")),
+        ],
+    )
+    
+    def test_scholarship_rejects_non_finite_numeric_inputs(
+        gpa_val, credits
+    ):
+        """
+        GPA must be in [0, 4] and credits must be nonnegative.
+        Non-finite values cannot satisfy these requirements.
+        """
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:149: Failed
+_________ test_scholarship_rejects_non_finite_numeric_inputs[3.5-nan] __________
+
+gpa_val = 3.5, credits = nan
+
+    @pytest.mark.parametrize(
+        ("gpa_val", "credits"),
+        [
+            (-0.01, 15),
+            (4.01, 15),
+            (3.5, -1),
+            (float("nan"), 15),
+            (float("inf"), 15),
+            (float("-inf"), 15),
+            (3.5, float("nan")),
+        ],
+    )
+    
+    def test_scholarship_rejects_non_finite_numeric_inputs(
+        gpa_val, credits
+    ):
+        """
+        GPA must be in [0, 4] and credits must be nonnegative.
+        Non-finite values cannot satisfy these requirements.
+        """
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:149: Failed
+_____ test_total_score_rejects_non_finite_component_values[attendance-nan] _____
+
+component = 'attendance', invalid_value = nan
+
+    @pytest.mark.parametrize(
+        ("component", "invalid_value"),
+        [
+            ("attendance", float("nan")),
+            ("attendance", float("inf")),
+            ("attendance", float("-inf")),
+            ("lab", float("nan")),
+            ("lab", float("inf")),
+            ("lab", float("-inf")),
+            ("quiz1", float("nan")),
+            ("quiz1", float("inf")),
+            ("quiz1", float("-inf")),
+            ("quiz2", float("nan")),
+            ("quiz2", float("inf")),
+            ("quiz2", float("-inf")),
+            ("exam", float("nan")),
+            ("exam", float("inf")),
+            ("exam", float("-inf")),
+        ],
+    )
+    def test_total_score_rejects_non_finite_component_values(
+        component, invalid_value
+    ):
+        """
+        Non-finite values must not bypass range validation.
+        In particular, NaN can otherwise propagate into the returned total.
+        """
+        values = {
+            "attendance": 0,
+            "lab": 0,
+            "quiz1": 0,
+            "quiz2": 0,
+            "exam": 0,
+        }
+    
+        values[component] = invalid_value
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:306: Failed
+________ test_total_score_rejects_non_finite_component_values[lab-nan] _________
+
+component = 'lab', invalid_value = nan
+
+    @pytest.mark.parametrize(
+        ("component", "invalid_value"),
+        [
+            ("attendance", float("nan")),
+            ("attendance", float("inf")),
+            ("attendance", float("-inf")),
+            ("lab", float("nan")),
+            ("lab", float("inf")),
+            ("lab", float("-inf")),
+            ("quiz1", float("nan")),
+            ("quiz1", float("inf")),
+            ("quiz1", float("-inf")),
+            ("quiz2", float("nan")),
+            ("quiz2", float("inf")),
+            ("quiz2", float("-inf")),
+            ("exam", float("nan")),
+            ("exam", float("inf")),
+            ("exam", float("-inf")),
+        ],
+    )
+    def test_total_score_rejects_non_finite_component_values(
+        component, invalid_value
+    ):
+        """
+        Non-finite values must not bypass range validation.
+        In particular, NaN can otherwise propagate into the returned total.
+        """
+        values = {
+            "attendance": 0,
+            "lab": 0,
+            "quiz1": 0,
+            "quiz2": 0,
+            "exam": 0,
+        }
+    
+        values[component] = invalid_value
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:306: Failed
+_______ test_total_score_rejects_non_finite_component_values[quiz1-nan] ________
+
+component = 'quiz1', invalid_value = nan
+
+    @pytest.mark.parametrize(
+        ("component", "invalid_value"),
+        [
+            ("attendance", float("nan")),
+            ("attendance", float("inf")),
+            ("attendance", float("-inf")),
+            ("lab", float("nan")),
+            ("lab", float("inf")),
+            ("lab", float("-inf")),
+            ("quiz1", float("nan")),
+            ("quiz1", float("inf")),
+            ("quiz1", float("-inf")),
+            ("quiz2", float("nan")),
+            ("quiz2", float("inf")),
+            ("quiz2", float("-inf")),
+            ("exam", float("nan")),
+            ("exam", float("inf")),
+            ("exam", float("-inf")),
+        ],
+    )
+    def test_total_score_rejects_non_finite_component_values(
+        component, invalid_value
+    ):
+        """
+        Non-finite values must not bypass range validation.
+        In particular, NaN can otherwise propagate into the returned total.
+        """
+        values = {
+            "attendance": 0,
+            "lab": 0,
+            "quiz1": 0,
+            "quiz2": 0,
+            "exam": 0,
+        }
+    
+        values[component] = invalid_value
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:306: Failed
+_______ test_total_score_rejects_non_finite_component_values[quiz2-nan] ________
+
+component = 'quiz2', invalid_value = nan
+
+    @pytest.mark.parametrize(
+        ("component", "invalid_value"),
+        [
+            ("attendance", float("nan")),
+            ("attendance", float("inf")),
+            ("attendance", float("-inf")),
+            ("lab", float("nan")),
+            ("lab", float("inf")),
+            ("lab", float("-inf")),
+            ("quiz1", float("nan")),
+            ("quiz1", float("inf")),
+            ("quiz1", float("-inf")),
+            ("quiz2", float("nan")),
+            ("quiz2", float("inf")),
+            ("quiz2", float("-inf")),
+            ("exam", float("nan")),
+            ("exam", float("inf")),
+            ("exam", float("-inf")),
+        ],
+    )
+    def test_total_score_rejects_non_finite_component_values(
+        component, invalid_value
+    ):
+        """
+        Non-finite values must not bypass range validation.
+        In particular, NaN can otherwise propagate into the returned total.
+        """
+        values = {
+            "attendance": 0,
+            "lab": 0,
+            "quiz1": 0,
+            "quiz2": 0,
+            "exam": 0,
+        }
+    
+        values[component] = invalid_value
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:306: Failed
+________ test_total_score_rejects_non_finite_component_values[exam-nan] ________
+
+component = 'exam', invalid_value = nan
+
+    @pytest.mark.parametrize(
+        ("component", "invalid_value"),
+        [
+            ("attendance", float("nan")),
+            ("attendance", float("inf")),
+            ("attendance", float("-inf")),
+            ("lab", float("nan")),
+            ("lab", float("inf")),
+            ("lab", float("-inf")),
+            ("quiz1", float("nan")),
+            ("quiz1", float("inf")),
+            ("quiz1", float("-inf")),
+            ("quiz2", float("nan")),
+            ("quiz2", float("inf")),
+            ("quiz2", float("-inf")),
+            ("exam", float("nan")),
+            ("exam", float("inf")),
+            ("exam", float("-inf")),
+        ],
+    )
+    def test_total_score_rejects_non_finite_component_values(
+        component, invalid_value
+    ):
+        """
+        Non-finite values must not bypass range validation.
+        In particular, NaN can otherwise propagate into the returned total.
+        """
+        values = {
+            "attendance": 0,
+            "lab": 0,
+            "quiz1": 0,
+            "quiz2": 0,
+            "exam": 0,
+        }
+    
+        values[component] = invalid_value
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_ai_iteration.py:306: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+=========================== short test summary info ============================
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[40.01]
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[41]
+FAILED tests_ai2/test_ai.py::test_total_score_enforces_exact_lab_maximum_of_40[50]
+FAILED tests_ai2/test_ai_iteration.py::test_letter_grade_rejects_non_finite_scores[nan]
+FAILED tests_ai2/test_ai_iteration.py::test_gpa_rejects_non_finite_scores[scores0]
+FAILED tests_ai2/test_ai_iteration.py::test_gpa_rejects_non_finite_scores[scores3]
+FAILED tests_ai2/test_ai_iteration.py::test_scholarship_rejects_non_finite_numeric_inputs[nan-15]
+FAILED tests_ai2/test_ai_iteration.py::test_scholarship_rejects_non_finite_numeric_inputs[3.5-nan]
+FAILED tests_ai2/test_ai_iteration.py::test_total_score_rejects_non_finite_component_values[attendance-nan]
+FAILED tests_ai2/test_ai_iteration.py::test_total_score_rejects_non_finite_component_values[lab-nan]
+FAILED tests_ai2/test_ai_iteration.py::test_total_score_rejects_non_finite_component_values[quiz1-nan]
+FAILED tests_ai2/test_ai_iteration.py::test_total_score_rejects_non_finite_component_values[quiz2-nan]
+FAILED tests_ai2/test_ai_iteration.py::test_total_score_rejects_non_finite_component_values[exam-nan]
+======================== 13 failed, 208 passed in 0.99s ========================
