@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab13
+plugins: hypothesis-6.170.35, cov-7.1.0, platformdirs-4.14.10
+collected 11 items
+
+tests_hypothesis/test_properties.py .........F.                          [100%]
+
+=================================== FAILURES ===================================
+____________________ test_total_score_rejects_lab_above_40 _____________________
+
+    @given(
+>       att=st.integers(min_value=0, max_value=10),
+                   ^^^
+        lab=st.integers(min_value=41, max_value=60),
+        quiz1=st.integers(min_value=0, max_value=10),
+        quiz2=st.integers(min_value=0, max_value=10),
+        exam=st.integers(min_value=0, max_value=30)
+    )
+
+tests_hypothesis/test_properties.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @given(
+        att=st.integers(min_value=0, max_value=10),
+        lab=st.integers(min_value=41, max_value=60),
+        quiz1=st.integers(min_value=0, max_value=10),
+        quiz2=st.integers(min_value=0, max_value=10),
+        exam=st.integers(min_value=0, max_value=30)
+    )
+    def test_total_score_rejects_lab_above_40(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_lab_above_40(
+E           att=0,
+E           lab=41,
+E           quiz1=0,
+E           quiz2=0,
+E           exam=0,
+E       )
+
+tests_hypothesis/test_properties.py:147: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      4     30      4    88%   47, 61, 65, 67
+-----------------------------------------------------
+TOTAL        39      4     30      4    88%
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-10--d66b0cbc.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_lab_above_40
+========================= 1 failed, 10 passed in 2.65s =========================
